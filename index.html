@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>드림로또 조합 보관함 | 로또 6/45 번호 기록·통계 노트</title>
+<meta name="description" content="로또 6/45 추천 50조합을 기록하고 즐겨찾기·구매 체크, 당첨번호 대조 채점, 세금(22%·33%) 실수령액 계산까지 한 화면에서 처리하는 무료 도구입니다. 모든 기록은 내 브라우저에만 저장됩니다.">
+<meta name="keywords" content="로또 조합 보관, 로또 번호 기록, 로또 6/45 통계, 로또 당첨 확률, 로또 세금 계산, 실수령액">
+<meta name="author" content="드림로또 조합 보관함">
+<link rel="canonical" href="https://gguduck22-coder.github.io/dreamlotto-app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="드림로또 조합 보관함">
+<meta property="og:title" content="드림로또 조합 보관함 | 로또 6/45 번호 기록·통계 노트">
+<meta property="og:description" content="주간 추천 50조합 기록·즐겨찾기·구매 체크, 당첨번호 대조 채점, 세금 실수령액 계산. 회원가입 없이 내 브라우저에만 저장되는 무료 도구.">
+<meta property="og:url" content="https://gguduck22-coder.github.io/dreamlotto-app/">
+<meta property="og:image" content="https://gguduck22-coder.github.io/dreamlotto-app/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="드림로또 조합 보관함">
+<meta name="twitter:description" content="로또 6/45 번호 기록·통계 노트 — 50조합 보관, 당첨 대조 채점, 세금 계산">
+<meta name="twitter:image" content="https://gguduck22-coder.github.io/dreamlotto-app/og-image.png">
+<meta name="theme-color" content="#4B3BD8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234B3BD8'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='20' cy='24' r='6'/%3E%3Ccircle cx='34' cy='19' r='6'/%3E%3Ccircle cx='32' cy='34' r='6'/%3E%3Ccircle cx='19' cy='41' r='6'/%3E%3Ccircle cx='45' cy='30' r='6'/%3E%3Ccircle cx='44' cy='45' r='6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<!--
+  애드센스 승인 후 아래 두 줄의 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 실제 게시자 ID로 바꾸세요.
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "드림로또 조합 보관함",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "url": "https://gguduck22-coder.github.io/dreamlotto-app/",
+      "inLanguage": "ko",
+      "description": "로또 6/45 조합을 기록하고 즐겨찾기·구매 체크, 당첨번호 대조 채점, 세금 실수령액 계산을 제공하는 무료 웹 도구입니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "이 사이트에서 로또를 구매할 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 사이트는 번호를 기록하고 통계로 확인하는 도구일 뿐이며, 로또 복권을 판매하거나 판매를 중개하지 않습니다. 복권 구매는 동행복권 공식 판매점과 공식 온라인 채널에서만 가능합니다." } },
+        { "@type": "Question", "name": "추천 조합이 당첨 확률을 높여 주나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 로또 6/45는 모든 조합의 당첨 확률이 같습니다. 이 사이트의 조합은 구간 밸런스·홀짝 비율 같은 통계 규칙으로 만든 기록용 세트이며, 미래 회차를 예측하지 않습니다." } },
+        { "@type": "Question", "name": "저장한 기록은 어디에 보관되나요?", "acceptedAnswer": { "@type": "Answer", "text": "즐겨찾기·구매 체크·내 조합·입력한 당첨번호는 서버가 아니라 이용 중인 브라우저의 로컬 저장소(localStorage)에만 저장됩니다. 사이트는 이 값을 수집하거나 전송하지 않으며, 브라우저 데이터를 지우면 함께 사라집니다." } },
+        { "@type": "Question", "name": "회원가입이나 로그인이 필요한가요?", "acceptedAnswer": { "@type": "Answer", "text": "필요하지 않습니다. 이름·전화번호·이메일을 받지 않으며, 모든 기능을 로그인 없이 사용할 수 있습니다." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="visually-hidden" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="header-in">
+    <a class="brand-link" href="index.html" aria-label="드림로또 조합 보관함 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="7.5" cy="8.5" r="2.6" fill="#fff"/><circle cx="13.5" cy="6" r="2.6" fill="#fff" opacity=".9"/><circle cx="12.5" cy="12" r="2.6" fill="#fff"/><circle cx="7" cy="15.5" r="2.6" fill="#fff" opacity=".9"/><circle cx="17.5" cy="11" r="2.6" fill="#fff" opacity=".8"/><circle cx="17" cy="17" r="2.6" fill="#fff"/></svg>
+      </span>
+      <span class="brand-text"><b>드림로또 조합 보관함</b><span>로또 6/45 번호 기록·통계 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html" aria-current="page">조합 보관함</a>
+      <a href="guide-probability.html">확률·기대값</a>
+      <a href="guide-statistics.html">번호 분석</a>
+      <a href="guide-tax.html">세금 계산</a>
+      <a href="about.html">소개</a>
+      <a href="contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= hero ================= -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">무료·회원가입 없음·서버 저장 없음</span>
+        <h1>매주 받은 50조합,<br>적어 두고 채점하는 번호 공책</h1>
+        <p class="lead">드림로또 조합 보관함은 로또 6/45 추천 조합을 한 회차씩 모아 두고, 즐겨찾기와 구매 여부를 표시하며, 실제 당첨번호와 대조해 등수를 세고, 당첨금 세후 실수령액까지 계산하는 <strong>기록·통계 도구</strong>입니다.</p>
+        <div class="hero-facts">
+          <span class="fact"><i aria-hidden="true"></i>기록은 이 브라우저에만 저장</span>
+          <span class="fact"><i aria-hidden="true"></i>제1253회 조합 탑재</span>
+          <span class="fact"><i aria-hidden="true"></i>설치·로그인 없이 바로 사용</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#vault">조합 보관함 열기</a>
+          <a class="btn" href="#tax">세금 계산기</a>
+          <a class="btn btn-ghost" href="guide-probability.html">등수별 확률 읽기</a>
+        </div>
+      </div>
+
+      <aside class="card latest" aria-labelledby="latestTitle">
+        <div class="card-head">
+          <h2 id="latestTitle">최근 추첨 결과</h2>
+          <span class="badge-round">제1253회</span>
+        </div>
+        <div class="balls" aria-label="제1253회 당첨번호 6, 12, 16, 20, 32, 41 보너스 18">
+          <span class="ball b1 lg">6</span>
+          <span class="ball b2 lg">12</span>
+          <span class="ball b2 lg">16</span>
+          <span class="ball b3 lg">20</span>
+          <span class="ball b4 lg">32</span>
+          <span class="ball b5 lg">41</span>
+          <span style="color:rgba(255,255,255,.6);font-weight:700;padding:0 2px" aria-hidden="true">+</span>
+          <span class="ball b2 lg" style="opacity:.85">18</span>
+        </div>
+        <dl class="latest-meta">
+          <div><dt>추첨일</dt><dd>2026-12-05 (토)</dd></div>
+          <div><dt>1등</dt><dd>16명</dd></div>
+          <div><dt>1등 1인당</dt><dd>1,681,434,985원</dd></div>
+          <div><dt>보너스</dt><dd>18</dd></div>
+        </dl>
+        <p class="latest-note">출처: 동행복권 공개 발표. 이 사이트는 동행복권과 무관한 비공식 정보 사이트입니다.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 보관함 ================= -->
+  <section class="section" id="vault">
+    <div class="container">
+      <div class="section-head">
+        <h2>조합 보관함</h2>
+        <p>회차를 고르고, 즐겨찾기(★)와 구매 체크(✓)로 내 기록을 정리하세요. 당첨번호를 넣으면 각 조합의 등수가 바로 표시됩니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>회차 선택</h3>
+          <span class="hint" id="storageNote" hidden></span>
+        </div>
+        <div class="chips" id="roundChips" role="group" aria-label="회차 선택"></div>
+
+        <dl class="stats mt-16">
+          <div class="stat"><dt>조합 수</dt><dd id="statCount">50</dd></div>
+          <div class="stat"><dt>평균 번호 합계</dt><dd id="statAvgSum">—</dd></div>
+          <div class="stat"><dt>홀짝 3:3 조합</dt><dd id="statOdd">—</dd></div>
+          <div class="stat"><dt>5등 이상 적중</dt><dd id="statHit">—</dd></div>
+        </dl>
+
+        <div class="split mt-16">
+          <form class="field" id="winForm" onsubmit="return false">
+            <label for="win0">당첨번호 대조 (1~45)</label>
+            <div class="win-inputs">
+              <input type="text" inputmode="numeric" maxlength="2" data-win="0" id="win0" aria-label="당첨번호 1">
+              <input type="text" inputmode="numeric" maxlength="2" data-win="1" aria-label="당첨번호 2">
+              <input type="text" inputmode="numeric" maxlength="2" data-win="2" aria-label="당첨번호 3">
+              <input type="text" inputmode="numeric" maxlength="2" data-win="3" aria-label="당첨번호 4">
+              <input type="text" inputmode="numeric" maxlength="2" data-win="4" aria-label="당첨번호 5">
+              <input type="text" inputmode="numeric" maxlength="2" data-win="5" aria-label="당첨번호 6">
+              <span class="sep" aria-hidden="true">+</span>
+              <input type="text" inputmode="numeric" maxlength="2" data-win="bonus" aria-label="보너스 번호">
+            </div>
+            <div class="btn-row mt-12">
+              <button type="button" class="btn btn-primary btn-sm" id="submitWin">채점하기</button>
+              <button type="button" class="btn btn-sm" id="loadOfficial">공식 결과 불러오기</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="clearWin">입력 지우기</button>
+            </div>
+            <p class="small" id="winSource">당첨번호를 입력하면 이 회차 조합 전체를 대조합니다.</p>
+          </form>
+
+          <div>
+            <div id="rankSummary" class="rank-summary" aria-live="polite"></div>
+            <div class="note mt-16" id="scoreGuide">
+              <strong>채점 기준</strong> — 6개 일치 1등, 5개+보너스 2등, 5개 3등, 4개 4등, 3개 5등입니다.
+              입력한 값은 이 브라우저에만 저장되고, ‘공식 결과 불러오기’를 누르면 사이트에 실린 공식 발표값으로 돌아갑니다.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 id="listTitle">제1253회 추천 50조합</h3>
+          <span class="hint">☆ 즐겨찾기 · ☐ 구매 체크</span>
+        </div>
+        <div class="chips" id="listFilters" role="group" aria-label="조합 필터"></div>
+        <div class="combo-list mt-12" id="comboList"></div>
+        <div class="btn-row mt-16">
+          <button type="button" class="btn btn-sm" id="copyAll">전체 조합 복사</button>
+          <button type="button" class="btn btn-sm btn-danger" id="resetAll">내 기록 모두 지우기</button>
+        </div>
+        <p class="small mt-12">조합은 구간 밸런스·홀짝 비율·합계 분포를 기준으로 만든 통계 세트이며, 당첨을 예측하거나 보장하지 않습니다. 1인 1회 구매 한도(동행복권 정책)와 무관한 기록용 자료입니다.</p>
+      </div>
+
+      <div class="split mt-16">
+        <div class="card">
+          <div class="card-head"><h3>내 조합 (구매한 번호)</h3></div>
+          <p class="small">로또 용지에 적힌 번호를 그대로 옮겨 적어 두면 됩니다. 쉼표·공백 아무거나로 구분해도 됩니다.</p>
+          <div class="form-row mt-12">
+            <div class="field">
+              <label for="customInput">번호 6개</label>
+              <input type="text" id="customInput" placeholder="예: 3, 19, 20, 30, 34, 44" autocomplete="off">
+            </div>
+          </div>
+          <div class="btn-row mt-12">
+            <button type="button" class="btn btn-primary btn-sm" id="addCustom">내 조합에 저장</button>
+          </div>
+          <div class="combo-list mt-16" id="myList"></div>
+        </div>
+
+        <div class="card" id="tax">
+          <div class="card-head"><h3>당첨금 세후 실수령액 계산</h3></div>
+          <p class="small">5만 원 초과~3억 원 이하 22%, 3억 원 초과 33% (소득세 + 지방소득세). 5만 원 이하는 비과세입니다.</p>
+          <div class="form-row mt-12">
+            <div class="field">
+              <label for="taxAmount">당첨금 (원)</label>
+              <input type="text" id="taxAmount" inputmode="numeric" placeholder="예: 1681434985" autocomplete="off" value="1681434985">
+            </div>
+          </div>
+          <div class="btn-row mt-12">
+            <button type="button" class="btn btn-sm" data-tax-preset="1681434985">1등 16.8억</button>
+            <button type="button" class="btn btn-sm" data-tax-preset="52000000">2등 5,200만</button>
+            <button type="button" class="btn btn-sm" data-tax-preset="1500000">3등 150만</button>
+            <button type="button" class="btn btn-sm" data-tax-preset="50000">4등 5만</button>
+          </div>
+          <div class="tax-out">
+            <div><span>적용 세율</span><b id="taxRate">—</b></div>
+            <div><span>공제액(세금)</span><b id="taxTax">—</b></div>
+            <div class="net"><span>실수령액</span><b id="taxNet">—</b></div>
+          </div>
+          <p class="small mt-12" id="taxLabel"></p>
+          <p class="small mt-8">일반적인 기타소득 분리과세 기준의 근사 계산입니다. 실제 지급액은 동행복권 안내와 세법에 따르며, 정확한 세무 판단은 전문가 상담을 권합니다. <a href="guide-tax.html">계산 근거 자세히 보기</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 가이드 ================= -->
+  <section class="section" id="guides">
+    <div class="container">
+      <div class="section-head">
+        <h2>데이터로 읽는 로또 6/45</h2>
+        <p>번호를 고르기 전에 알아 두면 좋은 확률·분석·세금 이야기를 정리했습니다. 세 편 모두 실제 계산과 표로 확인할 수 있습니다.</p>
+      </div>
+      <div class="guides">
+        <a class="guide-card" href="guide-probability.html">
+          <span class="kicker">01 확률</span>
+          <h3>등수별 당첨 확률과 수학적 기대값</h3>
+          <p>8,145,060가지 경우의 수에서 등수별 확률을 계산하고, 1,000원 한 장의 기대값이 얼마인지 숫자로 확인합니다.</p>
+          <span class="more">자세히 읽기 →</span>
+        </a>
+        <a class="guide-card" href="guide-statistics.html">
+          <span class="kicker">02 분석</span>
+          <h3>출현 빈도·구간·홀짝으로 조합 읽기</h3>
+          <p>제1253회 50조합의 45개 번호 출현 횟수와 구간 밸런스, 홀짝·고저 비율을 실제 표로 정리하고 실제 성적까지 대조합니다.</p>
+          <span class="more">자세히 읽기 →</span>
+        </a>
+        <a class="guide-card" href="guide-tax.html">
+          <span class="kicker">03 세금</span>
+          <h3>당첨금 세금 22%·33%와 실수령액</h3>
+          <p>5만 원 비과세부터 3억 원 초과 33%까지, 등수별로 실제 얼마가 남는지 계산 예시로 정리했습니다.</p>
+          <span class="more">자세히 읽기 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq">
+    <div class="container narrow">
+      <div class="section-head">
+        <h2>자주 묻는 질문</h2>
+        <p>기록 도구로 쓰기 전에 가장 많이 받는 질문 10가지입니다.</p>
+      </div>
+      <div class="faq card">
+        <details>
+          <summary>1. 이 사이트에서 로또를 구매할 수 있나요?</summary>
+          <div class="a"><p>아니요. 이 사이트는 번호를 기록하고 통계로 확인하는 도구이며, 복권을 판매하거나 판매를 중개하지 않습니다. 구매는 동행복권 공식 판매점과 공식 온라인 채널에서만 가능합니다.</p></div>
+        </details>
+        <details>
+          <summary>2. 추천 조합이 당첨 확률을 높여 주나요?</summary>
+          <div class="a"><p>아니요. 로또 6/45는 <strong>어떤 조합을 골라도 당첨 확률이 같습니다</strong>. 이 사이트의 50조합은 구간 밸런스·홀짝 비율·합계 분포 같은 통계 규칙으로 만든 기록용 세트이며, 다음 회차의 번호를 예측하지 않습니다.</p></div>
+        </details>
+        <details>
+          <summary>3. 즐겨찾기와 구매 체크는 어디에 저장되나요?</summary>
+          <div class="a"><p>이용 중인 브라우저의 로컬 저장소(localStorage)에만 저장됩니다. 사이트 서버로 전송되지 않고, 브라우저의 사이트 데이터를 지우거나 시크릿 모드를 닫으면 함께 사라집니다. <a href="privacy.html">개인정보처리방침</a>에서 자세히 확인할 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>4. 회원가입이나 로그인이 필요한가요?</summary>
+          <div class="a"><p>필요하지 않습니다. 이름·전화번호·이메일을 받지 않고, 모든 기능을 로그인 없이 사용합니다.</p></div>
+        </details>
+        <details>
+          <summary>5. 당첨번호는 자동으로 갱신되나요?</summary>
+          <div class="a"><p>회차가 바뀌면 사이트에 공식 발표 결과를 반영해 조합과 함께 갱신합니다. 회차가 바뀌기 전이라도 직접 입력 칸에 당첨번호 6개와 보너스 번호를 넣어 채점할 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>6. 채점 등수는 실제 당첨 판정과 같나요?</summary>
+          <div class="a"><p>대조 결과는 로또 6/45의 공개된 등수 기준(6개 일치 1등, 5개+보너스 2등, 5개 3등, 4개 4등, 3개 5등)을 그대로 따릅니다. 다만 최종 당첨 여부와 지급액은 동행복권의 공식 확인이 기준입니다.</p></div>
+        </details>
+        <details>
+          <summary>7. 세금 계산 결과를 그대로 믿어도 되나요?</summary>
+          <div class="a"><p>5만 원 초과~3억 원 이하 22%, 3억 원 초과 33%라는 일반적인 기타소득 분리과세 기준의 근사치입니다. 실제 원천징수는 지급 시점의 세법과 지급 기관 계산에 따르므로, 큰 금액은 전문가 상담을 권합니다. <a href="guide-tax.html">세금 가이드</a>에 계산 예시가 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>8. 휴대폰에서도 쓸 수 있나요?</summary>
+          <div class="a"><p>네. 화면 폭 360px까지 무너지지 않도록 반응형으로 만들었습니다. 즐겨찾기와 구매 체크는 같은 브라우저라면 새로고침해도 유지됩니다.</p></div>
+        </details>
+        <details>
+          <summary>9. 19세 미만도 사용할 수 있나요?</summary>
+          <div class="a"><p>이 사이트는 통계 정보 열람과 기록 도구이지만, 복권 구매는 <strong>19세 미만 청소년에게 금지</strong>되어 있습니다. 청소년은 구매를 전제로 사용하지 마세요.</p></div>
+        </details>
+        <details>
+          <summary>10. 기록을 모두 지우려면 어떻게 하나요?</summary>
+          <div class="a"><p>조합 목록 아래 <strong>‘내 기록 모두 지우기’</strong>를 두 번 누르면 이 사이트가 브라우저에 저장한 값이 모두 삭제됩니다. 브라우저 설정에서 사이트 데이터를 지우는 방법도 같습니다.</p></div>
+        </details>
+      </div>
+
+      <div class="note mt-24">
+        이 사이트의 모든 숫자와 표는 공개된 추첨 결과와 조합 데이터를 계산한 기록입니다. 로또는 결과를 예측할 수 없는 확률 게임이며, 이 사이트는 구매를 권하거나 당첨을 보장하지 않습니다. 이용에 대한 판단과 책임은 이용자 본인에게 있습니다. <a href="disclaimer.html">면책조항 전문 보기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <h2>드림로또 조합 보관함</h2>
+        <p>매주 발행하는 로또 6/45 추천 50조합을 보관·채점·분석하는 무료 웹 도구입니다. 회원가입과 서버 저장 없이 브라우저에서만 동작합니다.</p>
+        <p class="mt-8">운영: 드림로또 (dreamlotto.kr 블로그 운영자가 직접 만들고 관리합니다)</p>
+      </div>
+      <div>
+        <h2>도구</h2>
+        <ul>
+          <li><a href="index.html">조합 보관함</a></li>
+          <li><a href="index.html#tax">세금 계산기</a></li>
+          <li><a href="guide-probability.html">확률·기대값</a></li>
+          <li><a href="guide-statistics.html">번호 분석</a></li>
+          <li><a href="guide-tax.html">세금 가이드</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>사이트 정보</h2>
+        <ul>
+          <li><a href="about.html">서비스 소개</a></li>
+          <li><a href="contact.html">문의하기</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="disclaimer.html">면책조항</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> 드림로또 조합 보관함</span>
+      <span class="warn">동행복권 비공식 사이트 · 당첨 보장 없음</span>
+      <span>복권 구매는 19세 미만 불가 · 도박문제 상담 1336</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

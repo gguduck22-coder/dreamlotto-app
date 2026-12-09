@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>로또 6/45 출현 빈도·구간·홀짝 분석 방법 | 드림로또 조합 보관함</title>
+<meta name="description" content="제1253회 50조합의 45개 번호 출현 횟수, 구간 밸런스, 홀짝·고저 비율, 합계 분포를 실제 표로 정리했습니다. 같은 세트를 실제 당첨번호와 대조한 성적표와, 통계가 알려주지 않는 것까지 함께 다룹니다.">
+<meta name="keywords" content="로또 번호 분석, 로또 출현 빈도, 로또 구간 분석, 로또 홀짝 비율, 로또 50조합 성적">
+<link rel="canonical" href="https://gguduck22-coder.github.io/dreamlotto-app/guide-statistics.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="드림로또 조합 보관함">
+<meta property="og:title" content="로또 6/45 출현 빈도·구간·홀짝 분석 방법">
+<meta property="og:description" content="제1253회 50조합의 번호별 출현 횟수와 구간·홀짝 분포, 실제 당첨번호 대조 성적표를 표로 정리했습니다.">
+<meta property="og:url" content="https://gguduck22-coder.github.io/dreamlotto-app/guide-statistics.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#4B3BD8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234B3BD8'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='20' cy='24' r='6'/%3E%3Ccircle cx='34' cy='19' r='6'/%3E%3Ccircle cx='32' cy='34' r='6'/%3E%3Ccircle cx='19' cy='41' r='6'/%3E%3Ccircle cx='45' cy='30' r='6'/%3E%3Ccircle cx='44' cy='45' r='6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"로또 6/45 출현 빈도·구간·홀짝 분석 방법","inLanguage":"ko","datePublished":"2026-12-09","dateModified":"2026-12-09","author":{"@type":"Organization","name":"드림로또 조합 보관함"},"publisher":{"@type":"Organization","name":"드림로또 조합 보관함"},"mainEntityOfPage":"https://gguduck22-coder.github.io/dreamlotto-app/guide-statistics.html"}
+</script>
+</head>
+<body>
+<a class="visually-hidden" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="header-in">
+    <a class="brand-link" href="index.html" aria-label="드림로또 조합 보관함 홈">
+      <span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="7.5" cy="8.5" r="2.6" fill="#fff"/><circle cx="13.5" cy="6" r="2.6" fill="#fff" opacity=".9"/><circle cx="12.5" cy="12" r="2.6" fill="#fff"/><circle cx="7" cy="15.5" r="2.6" fill="#fff" opacity=".9"/><circle cx="17.5" cy="11" r="2.6" fill="#fff" opacity=".8"/><circle cx="17" cy="17" r="2.6" fill="#fff"/></svg></span>
+      <span class="brand-text"><b>드림로또 조합 보관함</b><span>로또 6/45 번호 기록·통계 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">조합 보관함</a>
+      <a href="guide-probability.html">확률·기대값</a>
+      <a href="guide-statistics.html" aria-current="page">번호 분석</a>
+      <a href="guide-tax.html">세금 계산</a>
+      <a href="about.html">소개</a>
+      <a href="contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container narrow">
+    <div class="page-head">
+      <p class="crumbs"><a href="index.html">홈</a> · 가이드 · 번호 분석</p>
+      <h1>출현 빈도·구간 밸런스·홀짝 비율로 조합 읽기</h1>
+      <p class="meta"><span>드림로또 편집팀</span><span>2026년 12월 9일</span><span>읽는 시간 약 7분</span></p>
+    </div>
+
+    <div class="prose">
+      <p class="lead">번호를 “잘 고르는” 방법은 없지만, 조합이 어떤 모양인지 <strong>세어 보는</strong> 일은 할 수 있습니다. 이 글은 제1253회 50조합을 실제로 세어 만든 표와 그 세트가 실제 당첨번호와 대조해 어떤 성적을 냈는지를 남긴 기록입니다. 분석 결과가 다음 회차를 알려주지는 않는다는 점도 함께 적었습니다.</p>
+
+      <div class="toc">
+        <b>이 글의 순서</b>
+        <ol>
+          <li><a href="#what">무엇을 세는가 — 다섯 가지 지표</a></li>
+          <li><a href="#summary">제1253회 50조합 요약</a></li>
+          <li><a href="#freq">45개 번호 출현 횟수</a></li>
+          <li><a href="#balance">구간 밸런스와 홀짝·고저</a></li>
+          <li><a href="#shape">합계·연속수·끝수</a></li>
+          <li><a href="#result">실제 당첨번호와 대조한 성적표</a></li>
+          <li><a href="#limits">통계가 알려주지 않는 것</a></li>
+          <li><a href="#record">기록을 남기는 방법</a></li>
+        </ol>
+      </div>
+
+      <h2 id="what">1. 무엇을 세는가 — 다섯 가지 지표</h2>
+      <p>번호 조합을 같은 잣대로 비교하려면 지표를 먼저 정해야 합니다. 이 사이트에서 쓰는 지표는 다섯 가지입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>조합 분석에 쓰는 다섯 가지 지표</caption>
+          <thead><tr><th scope="col">지표</th><th scope="col">계산 방법</th><th scope="col">무엇을 보여주나</th></tr></thead>
+          <tbody>
+            <tr><td>출현 빈도</td><td>회차의 모든 조합에서 각 번호가 나온 횟수</td><td>어떤 번호가 세트 안에서 자주 쓰였는지</td></tr>
+            <tr><td>구간 밸런스</td><td>1~10, 11~20, 21~30, 31~40, 41~45 구간별 출현 비중</td><td>한쪽 구간에 쏠렸는지, 고르게 퍼졌는지</td></tr>
+            <tr><td>홀짝 비율</td><td>조합마다 홀수 개수 : 짝수 개수</td><td>홀짝 3:3, 4:2 같은 분포를 의도했는지</td></tr>
+            <tr><td>고저 비율</td><td>1~22(저) : 23~45(고) 개수</td><td>낮은 번호와 높은 번호의 균형</td></tr>
+            <tr><td>합계</td><td>조합 6개 번호의 합</td><td>조합이 작은 번호대인지 큰 번호대인지</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>여기에 연속수(19·20처럼 붙은 번호 쌍)와 끝수(같은 끝자리 번호)를 덧붙여 보기도 합니다. 이 다섯 지표는 조합의 <strong>모양</strong>을 설명할 뿐, 어떤 번호가 나올지를 말해주지 않습니다.</p>
+
+      <h2 id="summary">2. 제1253회 50조합 요약</h2>
+      <p>2026년 12월 5일 추첨한 제1253회에 배포한 50조합을 실제로 세어 본 값입니다. 50조합 × 6개 = 300개의 번호가 재료입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>제1253회 추천 50조합의 기본 통계</caption>
+          <thead><tr><th scope="col">항목</th><th class="num">값</th><th scope="col">설명</th></tr></thead>
+          <tbody>
+            <tr><td>조합 수</td><td class="num">50</td><td>회차당 배포 세트</td></tr>
+            <tr><td>사용된 번호 종류</td><td class="num">45 / 45</td><td>1~45번이 모두 한 번 이상 포함됨</td></tr>
+            <tr><td>번호별 평균 출현</td><td class="num">6.67회</td><td>300 ÷ 45</td></tr>
+            <tr><td>최다 출현</td><td class="num">11회</td><td>12번, 30번</td></tr>
+            <tr><td>최소 출현</td><td class="num">3회</td><td>2·20·31·37번 — 최소 3회 이상이 되도록 배분</td></tr>
+            <tr><td>합계 평균</td><td class="num">139.8</td><td>최소 100 · 최대 175</td></tr>
+            <tr><td>홀짝 3:3 조합</td><td class="num">26개</td><td>50개 중 52%</td></tr>
+            <tr><td>저고 3:3 조합</td><td class="num">25개</td><td>1~22 : 23~45</td></tr>
+            <tr><td>다섯 구간을 모두 포함한 조합</td><td class="num">12개</td><td>1~10·11~20·21~30·31~40·41~45 전 구간</td></tr>
+            <tr><td>연속수가 포함된 조합</td><td class="num">21개</td><td>예: 19·20</td></tr>
+            <tr><td>끝수가 겹치는 조합</td><td class="num">40개</td><td>같은 끝자리 2개 이상</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="freq">3. 45개 번호 출현 횟수</h2>
+      <p>50조합 안에서 번호 1~45가 각각 몇 번 등장했는지 센 결과입니다. 칸의 숫자가 출현 횟수이고, 색이 진할수록 자주 쓰인 번호입니다. 평균 6.67회보다 확실히 많이 쓰인 번호는 6·12·23·30·44번(10회 이상)이었습니다.</p>
+      <div class="heat" role="list" aria-label="1~45번 출현 횟수 (제1253회 50조합)">
+        <i class="l3"><b>01</b>9</i><i class="l1"><b>02</b>3</i><i class="l2"><b>03</b>7</i><i class="l1"><b>04</b>4</i><i class="l2"><b>05</b>6</i><i class="l4"><b>06</b>10</i><i class="l3"><b>07</b>8</i><i class="l2"><b>08</b>6</i><i class="l1"><b>09</b>5</i><i class="l3"><b>10</b>8</i><i class="l1"><b>11</b>5</i><i class="l4"><b>12</b>11</i><i class="l2"><b>13</b>6</i><i class="l2"><b>14</b>6</i><i class="l1"><b>15</b>5</i><i class="l2"><b>16</b>7</i><i class="l3"><b>17</b>8</i><i class="l3"><b>18</b>8</i><i class="l2"><b>19</b>6</i><i class="l1"><b>20</b>3</i><i class="l1"><b>21</b>5</i><i class="l1"><b>22</b>5</i><i class="l4"><b>23</b>10</i><i class="l1"><b>24</b>5</i><i class="l3"><b>25</b>9</i><i class="l2"><b>26</b>7</i><i class="l2"><b>27</b>7</i><i class="l3"><b>28</b>8</i><i class="l1"><b>29</b>4</i><i class="l4"><b>30</b>11</i><i class="l1"><b>31</b>3</i><i class="l1"><b>32</b>4</i><i class="l3"><b>33</b>9</i><i class="l2"><b>34</b>6</i><i class="l2"><b>35</b>7</i><i class="l1"><b>36</b>5</i><i class="l1"><b>37</b>3</i><i class="l3"><b>38</b>8</i><i class="l1"><b>39</b>5</i><i class="l2"><b>40</b>7</i><i class="l3"><b>41</b>8</i><i class="l3"><b>42</b>8</i><i class="l3"><b>43</b>9</i><i class="l4"><b>44</b>10</i><i class="l2"><b>45</b>6</i>
+      </div>
+      <p>이 표는 <strong>세트의 구성</strong>을 보여줍니다. “30번이 다음에 나온다”는 뜻이 아닙니다. 50조합을 만들 때 특정 번호가 조금 더 자주 배치되었다는 사실일 뿐이고, 추첨기는 지난 세트의 구성을 보지 않습니다.</p>
+
+      <h2 id="balance">4. 구간 밸런스와 홀짝·고저</h2>
+      <p>1~45를 다섯 구간으로 나눠 출현 비중을 보면, 이 세트가 어느 구간에 조금 더 무게를 두었는지 알 수 있습니다. 마지막 구간(41~45)은 번호가 5개뿐이라 다른 구간보다 비중이 낮은 것이 정상입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>구간별 출현 횟수와 비중 (전체 300개 기준)</caption>
+          <thead><tr><th scope="col">구간</th><th class="num">출현 횟수</th><th class="num">비중</th><th class="num">번호 수 비중</th></tr></thead>
+          <tbody>
+            <tr><td>1 ~ 10</td><td class="num">66</td><td class="num">22.0%</td><td class="num">22.2%</td></tr>
+            <tr><td>11 ~ 20</td><td class="num">65</td><td class="num">21.7%</td><td class="num">22.2%</td></tr>
+            <tr><td>21 ~ 30</td><td class="num">71</td><td class="num">23.7%</td><td class="num">22.2%</td></tr>
+            <tr><td>31 ~ 40</td><td class="num">57</td><td class="num">19.0%</td><td class="num">22.2%</td></tr>
+            <tr><td>41 ~ 45</td><td class="num">41</td><td class="num">13.7%</td><td class="num">11.1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>네 구간은 19.0~23.7%로 크게 벌어지지 않았고, 41~45 구간만 번호 수 비중(11.1%)보다 조금 높은 13.7%를 기록했습니다. 이 정도 차이는 50조합 표본에서 자연스럽게 생기는 편차 범위입니다.</p>
+      <p>홀짝은 <strong>3:3이 26개(52%)</strong>로 가장 많았고, 저고(1~22 대 23~45)도 <strong>3:3이 25개</strong>였습니다. 조합을 만들 때 “한쪽으로 쏠리지 않게” 배분한 결과가 숫자로 드러난 셈입니다. 다만 실제 추첨에서 3:3이 나올 확률이 특별히 높은 것은 아닙니다. 추첨은 홀짝 배분을 고려하지 않습니다.</p>
+
+      <h2 id="shape">5. 합계·연속수·끝수</h2>
+      <p>50조합의 합계는 <strong>최소 100, 최대 175, 평균 139.8</strong>이었습니다. 1~45의 중간값은 23이고 6개를 고르면 평균 합계는 138이 되므로, 이 세트는 중간값에 가깝게 설계된 것입니다. 합계가 100 미만이거나 190을 넘는 조합은 없었습니다.</p>
+      <p>연속수(예: 19·20)가 포함된 조합은 21개, 같은 끝자리가 두 번 이상 겹치는 조합은 40개였습니다. 흔히 “연속수는 피해야 한다”고 말하지만, 연속수가 포함된 조합도 확률은 다른 조합과 같습니다. 실제로 최근 회차들에서도 연속수는 꾸준히 등장합니다.</p>
+
+      <h2 id="result">6. 실제 당첨번호와 대조한 성적표</h2>
+      <p>제1253회 당첨번호는 <strong>6·12·16·20·32·41</strong>, 보너스 <strong>18</strong>이었습니다(동행복권 공개 발표, 1등 16명 · 1인당 16억 8,143만 4,985원). 이 50조합을 하나씩 대조한 결과입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>제1253회 50조합 채점 결과</caption>
+          <thead><tr><th scope="col">결과</th><th class="num">조합 수</th><th class="num">비중</th><th scope="col">비고</th></tr></thead>
+          <tbody>
+            <tr><td>5등 (3개 일치)</td><td class="num">1</td><td class="num">2%</td><td>기대 1.12건과 비슷한 수준</td></tr>
+            <tr><td>2개 일치</td><td class="num">10</td><td class="num">20%</td><td>—</td></tr>
+            <tr><td>1개 일치</td><td class="num">20</td><td class="num">40%</td><td>—</td></tr>
+            <tr><td>0개 일치</td><td class="num">19</td><td class="num">38%</td><td>—</td></tr>
+            <tr><td colspan="2"><strong>4등 이상</strong></td><td class="num">0건</td><td>4등 기대 0.07건</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>5등 1건(5,000원)이 나왔고, 4등 이상은 없었습니다. 50게임에서 5등이 나올 기대 건수는 약 1.12건이므로, 이 회차는 기대에 맞는 결과였습니다. 반대로 4등 이상이 한 건도 없었던 것은 50게임에서 4등 기대 건수가 0.07건에 불과하기 때문에 놀라운 일이 아닙니다.</p>
+      <div class="note">
+        <strong>당첨번호가 세트 안에 얼마나 있었나</strong> — 당첨번호 6개(6·12·16·20·32·41)는 이 세트에서 각각 10·11·7·3·4·8회 등장했습니다. 가장 적게 쓰인 20번(3회)이 당첨번호였고, 가장 많이 쓰인 12번도 당첨번호였습니다. 빈도가 결과를 예고하지 않는다는 것을 보여주는 사례입니다.
+      </div>
+
+      <h2 id="limits">7. 통계가 알려주지 않는 것</h2>
+      <h3>① 추첨은 앞의 결과를 기억하지 않는다</h3>
+      <p>추첨기는 매 회차 모든 조합을 같은 확률로 뽑습니다. “오래 안 나온 번호가 곧 나온다”거나 “요즘 자주 나온 번호가 계속 나온다”는 생각은 독립 시행에서 성립하지 않습니다. 이를 각각 도박사의 오류, 핫핸드 오류라고 부릅니다.</p>
+      <h3>② 표본이 작으면 우연이 크게 보인다</h3>
+      <p>50조합, 45개 번호는 표본이 작습니다. 어떤 번호가 11회 나오고 다른 번호가 3회 나오는 편차는 이 정도 표본에서 충분히 생깁니다. 회차를 10개, 100개 모아도 편차의 폭은 좁아질 뿐 사라지지 않습니다.</p>
+      <h3>③ 분석은 구매 결정을 대신하지 않는다</h3>
+      <p>빈도와 밸런스는 “조합이 어떻게 생겼는지”를 정리해 주는 도구입니다. 어떤 번호를 살지는 여전히 이용자의 몫이고, 그 결과에 대한 책임도 이용자에게 있습니다.</p>
+
+      <h2 id="record">8. 기록을 남기는 방법</h2>
+      <p>회차마다 같은 지표를 남기면 조합 세트를 비교할 수 있습니다. <a href="index.html#vault">조합 보관함</a>에서 자동으로 계산되는 값 외에, 직접 표로 남겨 두면 좋은 항목은 다음과 같습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>회차별 기록 예시 (제1253회)</caption>
+          <thead scope="colgroup"><tr><th scope="col">회차</th><th scope="col">추첨일</th><th scope="col">당첨번호</th><th class="num">5등 이상</th><th class="num">최다 일치</th><th class="num">합계 평균</th></tr></thead>
+          <tbody>
+            <tr><td>제1253회</td><td>2026-12-05</td><td>6·12·16·20·32·41 / 18</td><td class="num">1건</td><td class="num">3개</td><td class="num">139.8</td></tr>
+            <tr><td>제1252회</td><td>2026-11-28</td><td>9·19·23·28·33·44 / 43</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>제1252회 칸을 비워 둔 것은 그 회차 세트를 이 화면에서 아직 채점하지 않았기 때문입니다. 보관함에서 제1252회를 선택하고 ‘공식 결과 불러오기’를 누르면 같은 방식으로 채워집니다.</p>
+
+      <h2>정리</h2>
+      <ul>
+        <li>제1253회 50조합은 45개 번호를 모두 3회 이상 사용했고, 평균 출현 6.67회였습니다.</li>
+        <li>홀짝 3:3이 26개, 저고 3:3이 25개로 균형 위주로 구성되었습니다.</li>
+        <li>합계는 100~175, 평균 139.8로 중간값에 가깝습니다.</li>
+        <li>실제 성적은 5등 1건 — 기대 1.12건과 비슷한 수준이었습니다.</li>
+        <li>이 지표들은 조합의 모양을 설명하며, 다음 회차를 예측하지 않습니다.</li>
+      </ul>
+      <p class="updated">최초 작성 2026-12-09 · 데이터 기준 제1253회 50조합 및 동행복권 공개 결과 · 본 사이트는 동행복권과 무관한 비공식 정보 사이트입니다.</p>
+
+      <div class="related">
+        <h2>이어서 읽기</h2>
+        <ul>
+          <li><a href="guide-probability.html">등수별 당첨 확률과 수학적 기대값 <span>8,145,060가지 경우의 수와 1,000원의 기대값</span></a></li>
+          <li><a href="guide-tax.html">당첨금 세금 22%·33%와 실수령액 <span>등수별 계산 예시와 3억 원 경계 구간</span></a></li>
+          <li><a href="index.html#faq">자주 묻는 질문 10가지 <span>저장 위치, 채점 기준, 19세 미만 이용 안내</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <h2>드림로또 조합 보관함</h2>
+        <p>매주 발행하는 로또 6/45 추천 50조합을 보관·채점·분석하는 무료 웹 도구입니다. 회원가입과 서버 저장 없이 브라우저에서만 동작합니다.</p>
+        <p class="mt-8">운영: 드림로또 (dreamlotto.kr 블로그 운영자가 직접 만들고 관리합니다)</p>
+      </div>
+      <div>
+        <h2>도구</h2>
+        <ul>
+          <li><a href="index.html">조합 보관함</a></li>
+          <li><a href="index.html#tax">세금 계산기</a></li>
+          <li><a href="guide-probability.html">확률·기대값</a></li>
+          <li><a href="guide-statistics.html">번호 분석</a></li>
+          <li><a href="guide-tax.html">세금 가이드</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>사이트 정보</h2>
+        <ul>
+          <li><a href="about.html">서비스 소개</a></li>
+          <li><a href="contact.html">문의하기</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="disclaimer.html">면책조항</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> 드림로또 조합 보관함</span>
+      <span class="warn">동행복권 비공식 사이트 · 당첨 보장 없음</span>
+      <span>복권 구매는 19세 미만 불가 · 도박문제 상담 1336</span>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent=String(new Date().getFullYear());</script>
+</body>
+</html>

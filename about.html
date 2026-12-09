@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>서비스 소개 | 드림로또 조합 보관함</title>
+<meta name="description" content="드림로또 조합 보관함은 매주 발행하는 로또 6/45 추천 50조합을 보관하고 채점·분석하는 무료 웹 도구입니다. 만든 이유, 데이터 출처, 저장 방식, 운영 원칙을 소개합니다.">
+<link rel="canonical" href="https://gguduck22-coder.github.io/dreamlotto-app/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="드림로또 조합 보관함">
+<meta property="og:title" content="서비스 소개 | 드림로또 조합 보관함">
+<meta property="og:description" content="로또 6/45 추천 50조합을 보관·채점·분석하는 무료 도구의 소개와 운영 원칙입니다.">
+<meta property="og:url" content="https://gguduck22-coder.github.io/dreamlotto-app/about.html">
+<meta name="theme-color" content="#4B3BD8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234B3BD8'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='20' cy='24' r='6'/%3E%3Ccircle cx='34' cy='19' r='6'/%3E%3Ccircle cx='32' cy='34' r='6'/%3E%3Ccircle cx='19' cy='41' r='6'/%3E%3Ccircle cx='45' cy='30' r='6'/%3E%3Ccircle cx='44' cy='45' r='6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="visually-hidden" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="header-in">
+    <a class="brand-link" href="index.html" aria-label="드림로또 조합 보관함 홈">
+      <span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="7.5" cy="8.5" r="2.6" fill="#fff"/><circle cx="13.5" cy="6" r="2.6" fill="#fff" opacity=".9"/><circle cx="12.5" cy="12" r="2.6" fill="#fff"/><circle cx="7" cy="15.5" r="2.6" fill="#fff" opacity=".9"/><circle cx="17.5" cy="11" r="2.6" fill="#fff" opacity=".8"/><circle cx="17" cy="17" r="2.6" fill="#fff"/></svg></span>
+      <span class="brand-text"><b>드림로또 조합 보관함</b><span>로또 6/45 번호 기록·통계 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">조합 보관함</a>
+      <a href="guide-probability.html">확률·기대값</a>
+      <a href="guide-statistics.html">번호 분석</a>
+      <a href="guide-tax.html">세금 계산</a>
+      <a href="about.html" aria-current="page">소개</a>
+      <a href="contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container narrow">
+    <div class="page-head">
+      <p class="crumbs"><a href="index.html">홈</a> · 사이트 정보</p>
+      <h1>서비스 소개</h1>
+      <p class="meta"><span>운영: 드림로또</span><span>최초 공개 2026년 12월</span></p>
+    </div>
+
+    <div class="prose">
+      <p class="lead">드림로또 조합 보관함은 <strong>로또 6/45 번호를 기록하고, 대조하고, 세어 보는 도구</strong>입니다. 복권을 사거나 번호를 예측하는 서비스가 아니라, 매주 받은 조합을 잃어버리지 않게 모아 두고 결과를 확인하는 노트에 가깝습니다.</p>
+
+      <h2>왜 만들었나</h2>
+      <p>매주 50조합을 만들다 보면 가장 불편한 지점이 “지난주에 어떤 조합을 냈고, 그게 몇 개 맞았는지”를 확인하는 일이었습니다. 엑셀 파일과 종이 용지 사이를 오가다 보니, 같은 회차를 두 번 세거나 아예 확인을 건너뛰는 일이 생겼습니다. 그래서 번호를 적어 두는 일, 즐겨찾기와 구매 여부를 표시하는 일, 당첨번호와 대조해 등수를 세는 일, 세후 실수령액을 계산하는 일을 한 화면에 모았습니다.</p>
+
+      <h2>무엇을 할 수 있나</h2>
+      <ul>
+        <li><strong>회차별 50조합 보관</strong> — 회차를 고르면 그 주에 발행한 조합 50개가 번호와 합계까지 표시됩니다.</li>
+        <li><strong>즐겨찾기(★)와 구매 체크(✓)</strong> — 마음에 든 조합과 실제로 구매한 조합을 따로 표시해 걸러 볼 수 있습니다.</li>
+        <li><strong>당첨번호 대조 채점</strong> — 당첨번호 6개와 보너스 번호를 넣으면 조합별 등수(1~5등)와 일치 개수, 등수별 집계가 표시됩니다.</li>
+        <li><strong>내 조합 저장</strong> — 로또 용지에 적힌 번호를 그대로 옮겨 적어 두고 같은 방식으로 채점할 수 있습니다.</li>
+        <li><strong>세후 실수령액 계산</strong> — 5만 원 비과세, 22%, 33% 구간을 자동 적용합니다.</li>
+        <li><strong>전체 복사</strong> — 조합 목록을 텍스트로 복사해 다른 곳에 붙여 넣을 수 있습니다.</li>
+      </ul>
+
+      <h2>데이터는 어디서 오나</h2>
+      <p>조합 데이터는 이 사이트를 운영하는 드림로또가 매주 직접 만든 50조합 세트이며, 당첨번호와 1등 당첨금은 <strong>동행복권이 공개한 추첨 결과</strong>를 기준으로 반영합니다. 현재 화면에는 제1253회(2026-12-05 추첨)와 제1252회(2026-11-28 추첨) 두 회차가 실려 있습니다. 회차가 추가되면 같은 화면에 덧붙여 갱신합니다.</p>
+      <p>공개 자료를 옮겨 적는 과정에서 오류가 생길 수 있습니다. 당첨번호가 사이트와 다르게 보인다면 <a href="contact.html">문의</a>로 알려 주시면 확인해 바로 고치겠습니다. 최종 기준은 언제나 동행복권의 공식 발표입니다.</p>
+
+      <h2>기록은 어디에 저장되나</h2>
+      <p>즐겨찾기, 구매 체크, 내 조합, 직접 입력한 당첨번호는 <strong>이용 중인 브라우저의 로컬 저장소(localStorage)</strong>에만 남습니다. 서버로 전송되지 않고, 운영자도 볼 수 없습니다. 대신 브라우저의 사이트 데이터를 지우거나 다른 기기·다른 브라우저로 옮기면 함께 사라집니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에 정리했습니다.</p>
+
+      <h2>운영 원칙</h2>
+      <ul>
+        <li><strong>구매를 권하지 않습니다.</strong> “무조건 당첨”, “대박 예감” 같은 표현을 쓰지 않고, 조합은 통계 규칙으로 만든 기록용 세트라고 밝힙니다.</li>
+        <li><strong>예측하지 않습니다.</strong> 모든 조합의 확률이 같다는 사실을 <a href="guide-probability.html">확률 가이드</a>에서 먼저 설명합니다.</li>
+        <li><strong>결과를 숨기지 않습니다.</strong> 5등 1건, 0건 같은 실제 성적을 회차별로 남깁니다.</li>
+        <li><strong>19세 미만 구매 금지</strong>를 지킵니다. 복권 구매는 청소년에게 허용되지 않습니다.</li>
+      </ul>
+
+      <h2>운영 비용과 광고</h2>
+      <p>이 사이트는 무료로 제공되며, 서버비나 도메인 비용은 운영자가 부담합니다. 사이트가 커지면 Google AdSense 같은 제3자 광고를 게재할 수 있고, 그 수익은 운영 비용에 사용됩니다. 광고는 운영에만 쓰이고, 광고 게재 여부와 관계없이 콘텐츠의 기준은 같습니다. 광고에 대한 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>의 쿠키 항목을 참고하세요.</p>
+
+      <h2>문의</h2>
+      <p>오류 제보, 데이터 정정 요청, 광고·제휴 문의는 <a href="contact.html">문의 페이지</a>를 통해 받습니다. 이 사이트는 동행복권과 아무런 제휴 관계가 없는 <strong>비공식 정보 사이트</strong>입니다. <a href="disclaimer.html">면책조항</a>도 함께 확인해 주세요.</p>
+
+      <p class="updated">최초 작성 2026-12-09 · 운영자: 드림로또 (dreamlotto.kr 블로그 운영)</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <h2>드림로또 조합 보관함</h2>
+        <p>매주 발행하는 로또 6/45 추천 50조합을 보관·채점·분석하는 무료 웹 도구입니다. 회원가입과 서버 저장 없이 브라우저에서만 동작합니다.</p>
+        <p class="mt-8">운영: 드림로또 (dreamlotto.kr 블로그 운영자가 직접 만들고 관리합니다)</p>
+      </div>
+      <div>
+        <h2>도구</h2>
+        <ul>
+          <li><a href="index.html">조합 보관함</a></li>
+          <li><a href="index.html#tax">세금 계산기</a></li>
+          <li><a href="guide-probability.html">확률·기대값</a></li>
+          <li><a href="guide-statistics.html">번호 분석</a></li>
+          <li><a href="guide-tax.html">세금 가이드</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>사이트 정보</h2>
+        <ul>
+          <li><a href="about.html">서비스 소개</a></li>
+          <li><a href="contact.html">문의하기</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="disclaimer.html">면책조항</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> 드림로또 조합 보관함</span>
+      <span class="warn">동행복권 비공식 사이트 · 당첨 보장 없음</span>
+      <span>복권 구매는 19세 미만 불가 · 도박문제 상담 1336</span>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent=String(new Date().getFullYear());</script>
+</body>
+</html>

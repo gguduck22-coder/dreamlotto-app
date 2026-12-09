@@ -1,0 +1,8 @@
+# 드림로또 조합 보관함 — robots.txt
+# 사이트: https://gguduck22-coder.github.io/dreamlotto-app/
+
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://gguduck22-coder.github.io/dreamlotto-app/sitemap.xml
