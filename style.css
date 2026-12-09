@@ -241,6 +241,42 @@ li+li{margin-top:.35em}
   .icon-btn{width:30px; height:30px; font-size:15px}
 }
 
+/* ---------- auto pick (내 자동 조합 뽑기) ---------- */
+.tag-new{display:inline-block; font-size:10px; font-weight:800; letter-spacing:.05em; color:#fff; background:linear-gradient(140deg,#6C5CE7,#4334C9); border-radius:6px; padding:2px 6px; margin-left:5px; vertical-align:2px}
+.pick-card{border-color:color-mix(in srgb, var(--brand) 24%, transparent); box-shadow:0 12px 30px rgba(75,59,216,.10), 0 1px 2px rgba(23,32,74,.06)}
+.pick-card .card-head{margin-bottom:10px}
+.pick-controls{display:flex; flex-wrap:wrap; align-items:center; gap:10px; justify-content:space-between}
+.pick-count{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+.pick-card .pick-count input{width:76px; text-align:center; padding:9px 6px; font-size:16px; font-weight:700}
+.pick-count .unit{font-size:13px; font-weight:700; color:var(--muted); letter-spacing:0}
+.pick-stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.pick-stats div{background:var(--card-soft); border:1px solid var(--line-soft); border-radius:12px; padding:9px 11px}
+.pick-stats b{display:block; font-family:var(--mono); font-size:17px; font-weight:800; letter-spacing:-.03em}
+.pick-stats span{font-size:11.5px; color:var(--muted); font-weight:600; letter-spacing:0}
+.pick-stats div.has{background:var(--ok-soft); border-color:color-mix(in srgb, var(--ok) 35%, transparent)}
+.pick-stats div.has b{color:var(--ok)}
+.rank-badge.near{background:var(--brand-soft); color:var(--brand)}
+@media (min-width:900px){
+  #pickList{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px}
+  #pickList .ball{width:30px; height:30px; font-size:13px}
+}
+@media (max-width:560px){
+  #pickList .combo{gap:5px; padding:7px 9px}
+  #pickList .combo .idx{width:16px; flex:none}
+  #pickList .combo .balls{flex:0 1 auto; gap:3px}
+  #pickList .combo .ball{width:26px; height:26px; font-size:11.5px}
+  #pickList .combo .combo-meta{width:auto; margin-left:auto; justify-content:flex-end; gap:4px}
+  #pickList .combo .sum{display:none}
+  #pickList .combo .icon-btn{width:28px; height:28px; font-size:13px}
+  #pickList .combo .rank-badge{font-size:10.5px; padding:2px 7px}
+}
+@media (max-width:430px){
+  .pick-count{width:100%}
+  .pick-card .pick-count input{width:66px}
+  .pick-count #doPick{flex:1 1 auto}
+  .pick-stats b{font-size:15.5px}
+}
+
 /* ---------- forms ---------- */
 .field{display:flex; flex-direction:column; gap:5px; min-width:0}
 .field label{font-size:12.5px; font-weight:700; color:var(--ink-2); letter-spacing:0}

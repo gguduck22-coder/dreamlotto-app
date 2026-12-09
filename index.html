@@ -177,6 +177,40 @@
         </div>
       </div>
 
+      <!-- ================= 내 자동 조합 뽑기 ================= -->
+      <div class="card pick-card" id="pick">
+        <div class="card-head">
+          <h3>내 자동 조합 뽑기 <span class="tag-new">NEW</span></h3>
+          <span class="hint" id="pickRoundNote">제1253회 · 0게임</span>
+        </div>
+        <p class="small">원하는 게임 수를 고르고 <strong>자동 조합 뽑기</strong>를 누르면 1~45 중 겹치지 않는 번호 6개를 그 수만큼 뽑아 이 브라우저에 저장합니다. 위 ‘당첨번호 대조’에 번호를 넣거나 ‘공식 결과 불러오기’를 누르면 각 게임의 등수가 바로 채점됩니다.</p>
+        <div class="pick-controls mt-12">
+          <div class="chips" id="pickQuick" role="group" aria-label="게임 수 빠른 선택">
+            <button type="button" class="chip" data-games="1" aria-pressed="false">1게임</button>
+            <button type="button" class="chip" data-games="5" aria-pressed="true">5게임</button>
+            <button type="button" class="chip" data-games="10" aria-pressed="false">10게임</button>
+            <button type="button" class="chip" data-games="20" aria-pressed="false">20게임</button>
+          </div>
+          <div class="pick-count">
+            <label class="visually-hidden" for="pickCount">뽑을 게임 수 (1~30)</label>
+            <input type="number" id="pickCount" min="1" max="30" step="1" value="5" inputmode="numeric" aria-label="뽑을 게임 수 1~30">
+            <span class="unit">게임</span>
+            <button type="button" class="btn btn-primary" id="doPick">자동 조합 뽑기</button>
+          </div>
+        </div>
+        <div class="pick-stats mt-12" id="pickStats">
+          <div><b id="pickCountSaved">0</b><span>저장된 게임</span></div>
+          <div><b id="pickHits">—</b><span>5등 이상</span></div>
+          <div><b id="pickBest">—</b><span>최고 등수</span></div>
+        </div>
+        <div class="pick-list combo-list mt-12" id="pickList"></div>
+        <p class="small mt-8" id="pickWinNote">당첨번호를 입력하면 각 게임의 등수(1~5등·2개 일치·낙첨)가 배지로 표시됩니다.</p>
+        <div class="btn-row mt-12">
+          <button type="button" class="btn btn-sm" id="copyPicks">내 조합 전체 복사</button>
+          <button type="button" class="btn btn-sm btn-danger" id="clearPicks">내 조합 모두 삭제</button>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-head">
           <h3 id="listTitle">제1253회 추천 50조합</h3>

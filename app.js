@@ -137,6 +137,64 @@
     return store.set(k, JSON.stringify({ numbers: sortNums(nums), createdAt: Date.now() }));
   }
 
+  /* ---------- auto picks (내 자동 조합 뽑기) ---------- */
+  var KEY_PICKS = 'dl2_picks_';
+  var PICK_MAX = 100;
+
+  function randInt(max) {
+    if (window.crypto && window.crypto.getRandomValues) {
+      var a = new Uint32Array(1);
+      window.crypto.getRandomValues(a);
+      return a[0] % max;
+    }
+    return Math.floor(Math.random() * max);
+  }
+  function randomCombo() {
+    var pool = [], i, j, tmp;
+    for (i = 1; i <= 45; i++) pool.push(i);
+    for (i = 0; i < 6; i++) {
+      j = i + randInt(45 - i);
+      tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+    return sortNums(pool.slice(0, 6));
+  }
+  function getPicks(round) {
+    var raw = store.get(KEY_PICKS + round);
+    if (!raw) return [];
+    try {
+      var arr = JSON.parse(raw);
+      if (arr && arr.length) {
+        return arr.filter(function (p) {
+          return p && p.n && p.n.length === 6 && p.n.every(function (x) { return x >= 1 && x <= 45; });
+        });
+      }
+    } catch (e) {}
+    return [];
+  }
+  function setPicks(round, list) {
+    if (!list.length) { store.del(KEY_PICKS + round); return true; }
+    return store.set(KEY_PICKS + round, JSON.stringify(list));
+  }
+  function drawPicks(count) {
+    var list = getPicks(S.round);
+    if (list.length >= PICK_MAX) { toast('한 회차에 ' + PICK_MAX + '게임까지 저장할 수 있어요'); return; }
+    if (list.length + count > PICK_MAX) count = PICK_MAX - list.length;
+    var now = Date.now();
+    for (var i = 0; i < count; i++) list.push({ n: randomCombo(), t: now + i });
+    if (setPicks(S.round, list)) {
+      renderPicks();
+      toast('제' + S.round + '회 ' + count + '게임을 뽑아 저장했습니다 (총 ' + list.length + '게임)');
+      var box = $('#pickList');
+      if (box) box.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  function pickRankHTML(g) {
+    if (!g) return '';
+    if (g.rank) return '<span class="rank-badge">' + RANK[g.rank] + '</span>';
+    if (g.hit === 2) return '<span class="rank-badge near">2개 일치</span>';
+    return '<span class="rank-badge zero">낙첨</span>';
+  }
+
   /* ---------- grading ---------- */
   function gradeOf(combo, win) {
     if (!win || !win.numbers || win.numbers.length !== 6) return { rank: 0, hit: 0 };
@@ -344,6 +402,71 @@
     }).join('');
   }
 
+  /* ---------- render: my auto picks ---------- */
+  function syncPickQuick() {
+    var inp = $('#pickCount');
+    var v = inp ? parseInt(String(inp.value).replace(/[^0-9]/g, ''), 10) : NaN;
+    $$('#pickQuick .chip').forEach(function (c) {
+      c.setAttribute('aria-pressed', String(parseInt(c.getAttribute('data-games'), 10) === v));
+    });
+  }
+
+  function renderPicks() {
+    var box = $('#pickList');
+    if (!box) return;
+    var list = getPicks(S.round);
+    var win = currentWin();
+    var el;
+
+    if ((el = $('#pickRoundNote'))) el.textContent = '제' + S.round + '회 · ' + list.length + '게임';
+
+    var hits = 0, best = 0, bestHit = 0;
+    if (win) {
+      list.forEach(function (item) {
+        var g = gradeOf(item.n, win);
+        if (g.rank) { hits++; if (!best || g.rank < best) best = g.rank; }
+        if (g.hit > bestHit) bestHit = g.hit;
+      });
+    }
+    if ((el = $('#pickCountSaved'))) el.textContent = list.length;
+    if ((el = $('#pickHits'))) {
+      el.textContent = win ? hits + '건' : '—';
+      if (el.parentNode) el.parentNode.className = hits ? 'has' : '';
+    }
+    if ((el = $('#pickBest'))) {
+      el.textContent = !win ? '—' : best ? RANK[best] : bestHit === 2 ? '2개 일치' : '낙첨';
+    }
+
+    var wn = $('#pickWinNote');
+    if (wn) {
+      if (!win) {
+        wn.textContent = '위 ‘당첨번호 대조’에 번호를 넣으면 각 게임의 등수(1~5등·2개 일치·낙첨)가 배지로 표시됩니다.';
+      } else {
+        wn.textContent = '채점 기준: 제' + S.round + '회 당첨번호 ' + win.numbers.join('·') +
+          (win.bonus ? ' + 보너스 ' + win.bonus : '') + ' (' + (win.source || '직접 입력') + ')';
+      }
+    }
+
+    if (!list.length) {
+      box.innerHTML = '<div class="empty">아직 뽑은 조합이 없습니다. 위에서 게임 수를 고르고 <strong>자동 조합 뽑기</strong>를 눌러 보세요.</div>';
+      syncPickQuick();
+      return;
+    }
+
+    box.innerHTML = list.map(function (item, i) {
+      var g = win ? gradeOf(item.n, win) : null;
+      return '<div class="combo' + (g && g.rank ? ' is-win' : '') + '">' +
+          '<span class="idx">' + pad2(i + 1) + '</span>' +
+          '<span class="balls">' + ballsHTML(item.n, win) + '</span>' +
+          '<span class="combo-meta">' + pickRankHTML(g) +
+            '<span class="sum">합 ' + sum(item.n) + '</span>' +
+            '<span class="tools"><button type="button" class="icon-btn" data-act="delpick" data-idx="' + i + '" aria-label="' + (i + 1) + '번째 뽑은 조합 삭제" title="삭제">✕</button></span>' +
+          '</span>' +
+        '</div>';
+    }).join('');
+    syncPickQuick();
+  }
+
   /* ---------- tax ---------- */
   var LIMIT = 50000, BIG = 300000000;
   function taxOf(amount) {
@@ -428,6 +551,68 @@
         return;
       }
 
+      if (t.matches('#pickQuick .chip')) {
+        var pickInput0 = $('#pickCount');
+        if (pickInput0) pickInput0.value = t.getAttribute('data-games');
+        syncPickQuick();
+        return;
+      }
+
+      if (t.id === 'doPick') {
+        var countInput = $('#pickCount');
+        var wanted = countInput ? parseInt(String(countInput.value).replace(/[^0-9]/g, ''), 10) : NaN;
+        if (!(wanted >= 1 && wanted <= 30)) {
+          toast('게임 수는 1~30 사이로 정해 주세요');
+          if (countInput) countInput.focus();
+          return;
+        }
+        drawPicks(wanted);
+        return;
+      }
+
+      if (t.matches('#pickList .icon-btn')) {
+        var pickIdx = parseInt(t.getAttribute('data-idx'), 10);
+        var pickList = getPicks(S.round);
+        if (pickList[pickIdx]) {
+          pickList.splice(pickIdx, 1);
+          setPicks(S.round, pickList);
+          renderPicks();
+          toast('뽑은 조합 한 게임을 삭제했습니다');
+        }
+        return;
+      }
+
+      if (t.id === 'copyPicks') {
+        var copyList = getPicks(S.round), copyWin = currentWin();
+        if (!copyList.length) { toast('복사할 조합이 없습니다'); return; }
+        var copyBody = copyList.map(function (item, i) {
+          var g = copyWin ? gradeOf(item.n, copyWin) : null;
+          var tail = '';
+          if (g) tail = g.rank ? '  → ' + RANK[g.rank] : g.hit === 2 ? '  → 2개 일치' : '  → 낙첨';
+          return pad2(i + 1) + '. ' + item.n.map(function (x) { return x < 10 ? '0' + x : x; }).join(' ') + ' (합 ' + sum(item.n) + ')' + tail;
+        }).join('\n');
+        var copyRound = roundBy(S.round);
+        copyText('드림로또 내 자동 조합 제' + S.round + '회 ' + copyList.length + '게임' +
+          (copyRound ? ' (' + fullDate(copyRound.drawDate) + ' 추첨)' : '') +
+          '\n\n' + copyBody + '\n\n출처: 드림로또 조합 보관함');
+        return;
+      }
+
+      if (t.id === 'clearPicks') {
+        if (t.getAttribute('data-armed') !== '1') {
+          t.setAttribute('data-armed', '1');
+          t.textContent = '한 번 더 누르면 모두 삭제';
+          setTimeout(function () { t.removeAttribute('data-armed'); t.textContent = '내 조합 모두 삭제'; }, 5000);
+          return;
+        }
+        t.removeAttribute('data-armed');
+        t.textContent = '내 조합 모두 삭제';
+        setPicks(S.round, []);
+        renderPicks();
+        toast('뽑은 조합을 모두 지웠습니다');
+        return;
+      }
+
       if (t.matches('#myList .icon-btn')) {
         store.del(t.getAttribute('data-key'));
         toast('저장한 조합을 삭제했습니다');
@@ -451,7 +636,7 @@
         S.win = null;
         store.del(KEY_WIN + S.round);
         fillWinInputs();
-        renderList(); renderMine();
+        renderList(); renderMine(); renderPicks();
         toast(rr && rr.winning ? '공식 발표 당첨번호를 적용했습니다' : '이 회차의 공식 당첨번호가 없습니다');
         return;
       }
@@ -461,7 +646,7 @@
         if (!w) return;
         S.win = w;
         store.set(KEY_WIN + S.round, JSON.stringify(w));
-        renderList(); renderMine(); fillWinInputs(); renderStats();
+        renderList(); renderMine(); renderPicks(); fillWinInputs(); renderStats();
         toast('제' + S.round + '회 조합을 채점했습니다');
         var summary = $('#rankSummary');
         if (summary) summary.scrollIntoView({ block: 'nearest' });
@@ -471,7 +656,7 @@
       if (t.id === 'clearWin') {
         store.del(KEY_WIN + S.round);
         S.win = null;
-        fillWinInputs(); renderList(); renderMine(); renderStats();
+        fillWinInputs(); renderList(); renderMine(); renderPicks(); renderStats();
         toast('입력한 당첨번호를 지웠습니다');
         return;
       }
@@ -515,6 +700,18 @@
 
     var taxInput = $('#taxAmount');
     if (taxInput) taxInput.addEventListener('input', renderTax);
+
+    var pickInput = $('#pickCount');
+    if (pickInput) {
+      pickInput.addEventListener('input', syncPickQuick);
+      pickInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          var b = $('#doPick');
+          if (b) b.click();
+        }
+      });
+    }
   }
 
   function renderAll() {
@@ -522,6 +719,7 @@
     S.win = userWin(S.round);
     renderList();
     renderMine();
+    renderPicks();
     fillWinInputs();
     renderStats();
   }
